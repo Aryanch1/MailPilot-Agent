@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailpilot-agent"
+version = "1.0.0"
+description = "A Jarvis style inbox agent that triages messages and drafts replies from plain language commands."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aryanmouli Cherupalli" }]
+dependencies = []
+
+[project.scripts]
+mailpilot = "mailpilot.cli:main"
+
+[tool.setuptools]
+packages = ["mailpilot"]
