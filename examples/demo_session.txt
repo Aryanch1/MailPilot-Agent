@@ -1,0 +1,84 @@
+MailPilot demo session. Demo mode: local brain, no model key set, nothing leaves this machine.
+
+You: load sample inbox
+  Understood: You want the sample inbox loaded.
+  Plan: call load_sample with {}.
+  Tool load_sample finished.
+Loaded 7 sample messages. Say triage my inbox to sort them.
+
+You: triage my inbox
+  Understood: You want your inbox sorted with reasons.
+  Plan: call triage with {}.
+  Tool triage finished.
+Sorted 7 messages: Urgent 3, Spam risk 1, Receipt 1, FYI 1, Newsletter 1.
+Most important first:
+  7. [Urgent 100] Can you review the launch checklist? from Meera Joshi <meera@example.com>
+      Urgency words: deadline.
+      Time pressure: this evening.
+      Asks you a direct question.
+      Asks you to reply or confirm.
+      Waiting 5 days already.
+  5. [Spam risk 95] You have won a gift card from Prize Center <winner@prize-example.com>
+      Spam or phishing signals: you have won, you won, claim your prize.
+      Do not click links or reply. Verify through an official channel.
+  1. [Urgent 90] Interview scheduling for the backend role from Priya Nair <priya@example.com>
+      Time pressure: today, tomorrow.
+      Opportunity at stake: interview, shortlisted.
+      Asks you a direct question.
+      Asks you to reply or confirm.
+  2. [Urgent 74] Invoice 1042 payment due from Accounts Team <accounts@example.com>
+      Urgency words: immediately, payment due, overdue.
+      Asks you to reply or confirm.
+      Waiting 4 days already.
+  4. [Receipt 15] Order confirmed, receipt attached from Store Orders <orders@example.com>
+      Money record signals: receipt, order confirmed, amount charged.
+  6. [FYI 10] Notes from the planning call from Sam Carter <sam@example.com>
+      No action signals found. Safe to read later.
+  3. [Newsletter 5] Your weekly digest is ready from Weekly Digest <digest@example.com>
+      Bulk mail signals: unsubscribe, weekly digest, view in browser.
+
+You: briefing
+  Understood: You asked for an inbox briefing.
+  Plan: call briefing with {}.
+  Tool briefing finished.
+Inbox briefing: 7 messages waiting.
+  Urgent: 3
+  FYI: 1
+  Receipt: 1
+  Newsletter: 1
+  Spam risk: 1
+Start with these:
+  7. [Urgent 100] Can you review the launch checklist? from Meera Joshi <meera@example.com>
+  1. [Urgent 90] Interview scheduling for the backend role from Priya Nair <priya@example.com>
+  2. [Urgent 74] Invoice 1042 payment due from Accounts Team <accounts@example.com>
+Careful: 1 message(s) flagged as spam risk. Do not click or reply.
+
+You: draft a warm reply to message 1
+  Understood: You want a warm draft reply to message 1.
+  Plan: call draft_reply with {'message_id': 1, 'tone': 'warm'}.
+  Tool draft_reply finished.
+Draft reply to message 1 in a warm tone. Review it, fill the brackets, and send it yourself. I never send mail.
+
+Subject: Re: Interview scheduling for the backend role
+
+Hi Priya,
+
+Thank you for thinking of me. I would love to talk. [Day and time] works well on my side. Please send the invite and I will come prepared.
+
+Warm regards,
+[Your name]
+
+You: who is waiting on me
+  Understood: You asked who is still waiting for a reply.
+  Plan: call follow_ups with {}.
+  Tool follow_ups finished.
+These senders are still waiting on you:
+  7. Meera Joshi <meera@example.com> about Can you review the launch checklist?, waiting 5 days.
+  2. Accounts Team <accounts@example.com> about Invoice 1042 payment due, waiting 4 days.
+
+You: search messages for invoice
+  Understood: You want to search your messages.
+  Plan: call search_messages with {'query': 'invoice'}.
+  Tool search_messages finished.
+Found 1 message(s) about invoice:
+  2. [Urgent 74] Invoice 1042 payment due from Accounts Team <accounts@example.com>
